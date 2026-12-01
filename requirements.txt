@@ -1,0 +1,2 @@
+# Snake Game uses Pygame 2.5+ for rendering, input, and audio synthesis.
+pygame>=2.5.0

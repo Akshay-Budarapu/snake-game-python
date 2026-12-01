@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snake-game-python"
+version = "1.1.0"
+description = "Neon Serpent — Arcade Snake: Deterministic Pygame Snake game with 2-deep input queue, fixed-step loop, colorblind-safe palette, and atomic high-score persistence."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+  {name = "Akshay Budarapu"}
+]
+keywords = ["python", "pygame", "snake-game", "arcade", "game-development"]
+dependencies = [
+  "pygame>=2.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+pythonpath = ["src"]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
